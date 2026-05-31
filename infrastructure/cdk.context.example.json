@@ -1,0 +1,4 @@
+{
+  "env": "dev",
+  "@aws-cdk/core:enablePartitionLiterals": true
+}

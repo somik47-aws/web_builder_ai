@@ -1,0 +1,34 @@
+{
+  "name": "@web-builder/infrastructure",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS CDK infrastructure for AI Website Builder SaaS",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "cdk:env": "node -e \"const {execSync}=require('child_process');const a=process.env.CDK_DEFAULT_ACCOUNT||execSync('aws sts get-caller-identity --query Account --output text',{encoding:'utf8'}).trim();const r=process.env.CDK_DEFAULT_REGION||process.env.AWS_REGION||'us-east-1';console.log('export CDK_DEFAULT_ACCOUNT='+a);console.log('export CDK_DEFAULT_REGION='+r);\"",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "deploy": "cdk deploy --all",
+    "bundle:auth": "npm run bundle --prefix ../backend/auth",
+    "predeploy": "npm run bundle:auth",
+    "predeploy:dev": "npm run bundle:auth",
+    "deploy:dev": "cdk deploy --all -c env=dev",
+    "deploy:staging": "cdk deploy --all -c env=staging",
+    "deploy:prod": "cdk deploy --all -c env=prod",
+    "destroy": "cdk destroy --all"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "aws-cdk": "^2.178.0",
+    "esbuild": "^0.24.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@aws-cdk/aws-amplify-alpha": "^2.178.0-alpha.0",
+    "aws-cdk-lib": "^2.178.0",
+    "constructs": "^10.4.2"
+  }
+}

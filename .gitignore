@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-bundle/
+.next/
+out/
+*.tsbuildinfo
+
+# CDK
+infrastructure/cdk.out/
+infrastructure/dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env*.example
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# AWS (local credentials must never be committed)
+.aws/
+
+# Test / coverage
+coverage/

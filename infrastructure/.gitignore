@@ -1,0 +1,12 @@
+*.js
+!jest.config.js
+*.d.ts
+node_modules
+cdk.out
+dist
+.cdk.staging
+cdk.context.json
+*.swp
+.DS_Store
+.env
+.env.*
